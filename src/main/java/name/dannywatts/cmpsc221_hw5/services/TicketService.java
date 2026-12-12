@@ -13,7 +13,7 @@ public class TicketService {
     private int id = 1;
 
     public TicketService() {
-        addTicket("Test", "Test", "admin");
+        for (int i = 0; i < 100; i++) {addTicket("Test", "Test", "admin");}
     }
 
     public void addTicket(String title, String description, String userCreated) {
