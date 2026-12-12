@@ -5,6 +5,10 @@
     <title>Add ticket</title>
 </head>
 <body>
-
+    <form th:action="@{/ticket/add}" method="post">
+        <label for="title">Title</label><input id="title" name="title">
+        <label for="description">Description</label><input id="description" name="description">
+        <button>Add</button>
+    </form>
 </body>
 </html>

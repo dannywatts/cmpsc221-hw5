@@ -8,11 +8,16 @@ import java.util.List;
 
 @Service
 public class TicketService {
-    private List<Ticket> tickets = new ArrayList<>();
+    private final List<Ticket> tickets = new ArrayList<>();
+    private int id = 1;
 
     public TicketService() {
-        Ticket ticket = new Ticket(1, "Test", "Test", "Open");
-        tickets.add(ticket);
+        addTicket("Test", "Test");
+    }
+
+    public void addTicket(String title, String description) {
+        tickets.add(new Ticket(id, title, description, "open"));
+        id++;
     }
 
     public List<Ticket> findAll() {return tickets;}
