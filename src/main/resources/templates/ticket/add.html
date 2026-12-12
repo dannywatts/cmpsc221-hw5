@@ -3,11 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <title>Add ticket</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 <body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
     <form th:action="@{/ticket/add}" method="post">
-        <label for="title">Title</label><input id="title" name="title">
-        <label for="description">Description</label><input id="description" name="description">
+        <table>
+            <tbody>
+                <tr>
+                    <td><label for="title">Title</label></td><td><input id="title" name="title"></td>
+                </tr>
+                <tr>
+                    <td><label for="description">Description</label></td>
+                    <td><input id="description" name="description"></td>
+                </tr>
+            </tbody>
+        </table>
         <button>Add</button>
     </form>
 </body>

@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <title>About</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 <body>
-    <h1>Bug Off</h1>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
     <p>yet another ticketing system</p>
 </body>
 </html>

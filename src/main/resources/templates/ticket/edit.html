@@ -3,14 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <title>Edit ticket</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 <body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
     <form th:action="@{/ticket/edit/{id}(id=${ticket.id})}" method="post">
-        <span th:text="${ticket.id}"></span>
-        <label for="title">Title</label><input name="title" th:value="${ticket.title}" id="title">
-        <label for="description">Description</label><input name="description" th:value="${ticket.description}" id="description">
-        <label for="status">Status</label><input name="status" th:value="${ticket.status}" id="status">
-        <label for="resolution">Resolution (if applicable)</label><input name="resolution" id="resolution">
+        <table>
+            <tbody>
+                <tr>
+                    <td>ID</td> <td><span th:text="${ticket.id}"></span></td>
+                </tr>
+                <tr>
+                    <td><label for="title">Title</label></td>
+                    <td><input name="title" th:value="${ticket.title}" id="title"></td>
+                </tr>
+                <tr>
+                    <td><label for="description">Description</label></td>
+                    <td><input name="description" th:value="${ticket.description}" id="description"></td>
+                </tr>
+                <tr>
+                    <td><label for="status">Status</label></td>
+                    <td><input name="status" th:value="${ticket.status}" id="status"></td>
+                </tr>
+            <tr>
+                <td><label for="resolution">Resolution (if applicable)</label></td>
+                <td><input name="resolution" id="resolution"></td>
+            </tr>
+            </tbody>
+        </table>
         <button>Save</button>
     </form>
 </body>
