@@ -4,6 +4,7 @@ import name.dannywatts.cmpsc221_hw5.models.Ticket;
 import org.springframework.stereotype.Service;
 
 import java.sql.Timestamp;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -27,11 +28,11 @@ public class TicketService {
         findById(id).setStatus(status);
     }
 
-    public void resolveTicket(int id, String resolution, String userResolved, Timestamp dateResolved) {
+    public void resolveTicket(int id, String resolution, String userResolved) {
         findById(id).setStatus("closed");
         findById(id).setResolution(resolution);
         findById(id).setUserResolved(userResolved);
-        findById(id).setDateResolved(dateResolved);
+        findById(id).setDateResolved(Timestamp.from(Instant.now()));
     }
 
     public void deleteTicket(int id) {
