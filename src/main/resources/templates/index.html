@@ -7,7 +7,11 @@
 <body>
     <a href="/ticket/add">Add ticket</a>
     <ul>
-        <li th:each="t: ${tickets}" th:text="${t.title}"></li>
+        <li th:each="t: ${tickets}">
+            <span th:text="|${t.id} ${t.title} ${t.description} ${t.status}|"></span>
+            <a th:href="@{/ticket/edit/{id}(id=${t.id})}">Edit</a>
+            <a th:href="@{/ticket/delete/{id}(id=${t.id})}">Delete</a>
+        </li>
     </ul>
 </body>
 </html>
