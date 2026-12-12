@@ -1,13 +1,22 @@
 package name.dannywatts.cmpsc221_hw5.controllers;
 
+import name.dannywatts.cmpsc221_hw5.services.TicketService;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
 @Controller
 public class IndexController {
+    private final TicketService service;
+
+    public IndexController(TicketService service) {
+        this.service = service;
+    }
+
     @GetMapping("/")
-    public String index() {
+    public String index(Model model) {
+        model.addAttribute("tickets", service.findAll());
         return "index";
     }
 
