@@ -1,10 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title>Bug Off</title>
 </head>
 <body>
+    <p sec:authorize="isAuthenticated()">
+        Logged in as <span sec:authentication="name"></span>
+    </p>
+    <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+        <button>Log out</button>
+    </form>
+    <a sec:authorize="!isAuthenticated()" th:href="@{/login}">Log in</a>
     <a href="/about">About</a>
     <a href="/ticket/add">Add ticket</a>
     <ul>
