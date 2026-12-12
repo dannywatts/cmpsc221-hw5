@@ -7,13 +7,14 @@
 </head>
 <body>
     <div th:replace="~{fragments/navbar :: navbar}"></div>
-    <table>
-        <thead>
+    <main>
+        <table>
+            <thead>
             <tr>
                 <th>ID</th><th>Title</th><th>Description</th><th>Status</th><th>Creator</th><th>Resolution</th><th>User resolved</th><th>Date resolved</th><th>Actions</th>
             </tr>
-        </thead>
-        <tbody>
+            </thead>
+            <tbody>
             <tr th:each="t: ${tickets}">
                 <td th:text="${t.id}"></td>
                 <td th:text="${t.title}"></td>
@@ -31,7 +32,8 @@
                     <a sec:authorize="hasRole('ADMIN')" th:href="@{/ticket/delete/{id}(id=${t.id})}">Delete</a>
                 </td>
             </tr>
-        </tbody>
-    </table>
+            </tbody>
+        </table>
+    </main>
 </body>
 </html>

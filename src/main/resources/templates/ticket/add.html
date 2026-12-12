@@ -7,19 +7,21 @@
 </head>
 <body>
 <div th:replace="~{fragments/navbar :: navbar}"></div>
+<main>
     <form th:action="@{/ticket/add}" method="post">
         <table>
             <tbody>
-                <tr>
-                    <td><label for="title">Title</label></td><td><input id="title" name="title"></td>
-                </tr>
-                <tr>
-                    <td><label for="description">Description</label></td>
-                    <td><input id="description" name="description"></td>
-                </tr>
+            <tr>
+                <td><label for="title">Title</label></td><td><input id="title" name="title"></td>
+            </tr>
+            <tr>
+                <td><label for="description">Description</label></td>
+                <td><input id="description" name="description"></td>
+            </tr>
             </tbody>
         </table>
         <button>Add</button>
     </form>
+</main>
 </body>
 </html>
