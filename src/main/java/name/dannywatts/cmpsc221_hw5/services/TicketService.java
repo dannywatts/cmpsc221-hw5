@@ -26,6 +26,10 @@ public class TicketService {
         findById(id).setStatus(status);
     }
 
+    public void deleteTicket(int id) {
+        tickets.remove(findById(id));
+    }
+
     public List<Ticket> findAll() {return tickets;}
     public Ticket findById(int id) {
         return tickets.stream().filter(t -> t.getId() == id).findFirst().orElse(null); // TODO

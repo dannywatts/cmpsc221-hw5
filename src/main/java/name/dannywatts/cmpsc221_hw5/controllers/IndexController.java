@@ -61,7 +61,8 @@ public class IndexController {
     }
 
     @GetMapping("/ticket/delete/{id}")
-    public String deleteTicket(@PathVariable String id) {
-        return "/ticket/delete";
+    public String deleteTicket(@PathVariable int id) {
+        service.deleteTicket(id);
+        return "redirect:/";
     }
 }
