@@ -8,8 +8,9 @@
     <form th:action="@{/ticket/edit/{id}(id=${ticket.id})}" method="post">
         <span th:text="${ticket.id}"></span>
         <label for="title">Title</label><input name="title" th:value="${ticket.title}" id="title">
-        <label for="description"></label><input name="description" th:value="${ticket.description}" id="description">
-        <label for="status"></label><input name="status" th:value="${ticket.status}" id="status">
+        <label for="description">Description</label><input name="description" th:value="${ticket.description}" id="description">
+        <label for="status">Status</label><input name="status" th:value="${ticket.status}" id="status">
+        <label for="resolution">Resolution (if applicable)</label><input name="resolution" id="resolution">
         <button>Save</button>
     </form>
 </body>

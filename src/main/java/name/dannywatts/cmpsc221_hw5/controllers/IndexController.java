@@ -8,6 +8,10 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.security.Principal;
+import java.sql.Timestamp;
+import java.time.Instant;
+
 @Controller
 public class IndexController {
     private final TicketService service;
@@ -43,8 +47,8 @@ public class IndexController {
     }
 
     @PostMapping("/ticket/add")
-    public String addTicket(@RequestParam String title, @RequestParam String description) {
-        service.addTicket(title, description);
+    public String addTicket(@RequestParam String title, @RequestParam String description, Principal principal) {
+        service.addTicket(title, description, principal.getName());
         return "redirect:/";
     }
 
@@ -55,8 +59,12 @@ public class IndexController {
     }
 
     @PostMapping("/ticket/edit/{id}")
-    public String editTicket(@PathVariable int id, @RequestParam String title, @RequestParam String description, @RequestParam String status) {
-        service.editTicket(id, title, description, status);
+    public String editTicket(@PathVariable int id, @RequestParam String title, @RequestParam String description, @RequestParam String status, @RequestParam String resolution, Principal principal) {
+        if (status.equals("closed")) {
+            service.resolveTicket(id, resolution, principal.getName(), Timestamp.from(Instant.now()));
+        } else {
+            service.editTicket(id, title, description, status);
+        }
         return "redirect:/";
     }
 

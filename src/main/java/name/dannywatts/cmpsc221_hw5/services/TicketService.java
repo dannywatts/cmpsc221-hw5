@@ -3,6 +3,7 @@ package name.dannywatts.cmpsc221_hw5.services;
 import name.dannywatts.cmpsc221_hw5.models.Ticket;
 import org.springframework.stereotype.Service;
 
+import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,11 +13,11 @@ public class TicketService {
     private int id = 1;
 
     public TicketService() {
-        addTicket("Test", "Test");
+        addTicket("Test", "Test", "admin");
     }
 
-    public void addTicket(String title, String description) {
-        tickets.add(new Ticket(id, title, description, "open"));
+    public void addTicket(String title, String description, String userCreated) {
+        tickets.add(new Ticket(id, title, description, "open", userCreated));
         id++;
     }
 
@@ -24,6 +25,13 @@ public class TicketService {
         findById(id).setTitle(title); // TODO
         findById(id).setDescription(description); // TODO
         findById(id).setStatus(status);
+    }
+
+    public void resolveTicket(int id, String resolution, String userResolved, Timestamp dateResolved) {
+        findById(id).setStatus("closed");
+        findById(id).setResolution(resolution);
+        findById(id).setUserResolved(userResolved);
+        findById(id).setDateResolved(dateResolved);
     }
 
     public void deleteTicket(int id) {
