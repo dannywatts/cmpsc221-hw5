@@ -14,18 +14,25 @@
                     <td>ID</td> <td><span th:text="${ticket.id}"></span></td>
                 </tr>
                 <tr>
+                    <td><label for="status">Status</label></td>
+                    <td>
+                        <select name="status" id="status">
+                            <option value="select"></option>
+                            <option value="open" th:selected="${ticket.status == 'open'}">Open</option>
+                            <option value="in-progress" th:selected="${ticket.status == 'in-progress'}">In progress</option>
+                            <option value="closed" th:selected="${ticket.status == 'closed'}">Closed</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr class="edit">
                     <td><label for="title">Title</label></td>
                     <td><input name="title" th:value="${ticket.title}" id="title"></td>
                 </tr>
-                <tr>
+                <tr class="edit">
                     <td><label for="description">Description</label></td>
                     <td><input name="description" th:value="${ticket.description}" id="description"></td>
                 </tr>
-                <tr>
-                    <td><label for="status">Status</label></td>
-                    <td><input name="status" th:value="${ticket.status}" id="status"></td>
-                </tr>
-            <tr>
+        <tr class="close">
                 <td><label for="resolution">Resolution (if applicable)</label></td>
                 <td><input name="resolution" id="resolution"></td>
             </tr>
@@ -33,5 +40,18 @@
         </table>
         <button>Save</button>
     </form>
+<script>
+const status =document.getElementById('status');
+function update() {
+    const closed = status.value === 'closed';
+document.querySelectorAll('.edit').forEach(r => r.hidden = closed);
+document.querySelector('.close').hidden = !closed;
+    document.querySelectorAll('.edit input').forEach(i => i.disabled = closed);
+    document.querySelector('.close input').disabled = !closed;
+
+}
+status.addEventListener('change', update);
+update();
+</script>
 </body>
 </html>

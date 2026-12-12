@@ -59,7 +59,7 @@ public class IndexController {
     }
 
     @PostMapping("/ticket/edit/{id}")
-    public String editTicket(@PathVariable int id, @RequestParam String title, @RequestParam String description, @RequestParam String status, @RequestParam String resolution, Principal principal) {
+    public String editTicket(@PathVariable int id, @RequestParam(required = false) String title, @RequestParam(required = false) String description, @RequestParam String status, @RequestParam(required = false) String resolution, Principal principal) {
         if (status.equals("closed")) {
             service.resolveTicket(id, resolution, principal.getName(), Timestamp.from(Instant.now()));
         } else {
