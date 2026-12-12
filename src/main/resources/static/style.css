@@ -16,3 +16,7 @@ th, td {
 table {
     border-collapse: collapse;
 }
+
+.na {
+    color: gray;
+}
