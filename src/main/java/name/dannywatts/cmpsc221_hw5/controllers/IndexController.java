@@ -49,8 +49,15 @@ public class IndexController {
     }
 
     @GetMapping("/ticket/edit/{id}")
-    public String editTicket(@PathVariable String id) {
+    public String editTicket(@PathVariable int id, Model model) {
+        model.addAttribute("ticket", service.findById(id));
         return "/ticket/edit";
+    }
+
+    @PostMapping("/ticket/edit/{id}")
+    public String editTicket(@PathVariable int id, @RequestParam String title, @RequestParam String description, @RequestParam String status) {
+        service.editTicket(id, title, description, status);
+        return "redirect:/";
     }
 
     @GetMapping("/ticket/delete/{id}")

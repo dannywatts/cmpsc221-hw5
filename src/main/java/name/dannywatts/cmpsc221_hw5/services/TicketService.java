@@ -20,5 +20,14 @@ public class TicketService {
         id++;
     }
 
+    public void editTicket(int id, String title, String description, String status) {
+        findById(id).setTitle(title); // TODO
+        findById(id).setDescription(description); // TODO
+        findById(id).setStatus(status);
+    }
+
     public List<Ticket> findAll() {return tickets;}
+    public Ticket findById(int id) {
+        return tickets.stream().filter(t -> t.getId() == id).findFirst().orElse(null); // TODO
+    }
 }

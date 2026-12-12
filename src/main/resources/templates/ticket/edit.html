@@ -5,6 +5,12 @@
     <title>Edit ticket</title>
 </head>
 <body>
-
+    <form th:action="@{/ticket/edit/{id}(id=${ticket.id})}" method="post">
+        <span th:text="${ticket.id}"></span>
+        <label for="title">Title</label><input name="title" th:value="${ticket.title}" id="title">
+        <label for="description"></label><input name="description" th:value="${ticket.description}" id="description">
+        <label for="status"></label><input name="status" th:value="${ticket.status}" id="status">
+        <button>Save</button>
+    </form>
 </body>
 </html>
