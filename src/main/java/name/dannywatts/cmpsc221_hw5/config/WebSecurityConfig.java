@@ -12,7 +12,7 @@ public class WebSecurityConfig {
     SecurityFilterChain securityFilterChain(HttpSecurity http) {
         http
                 .authorizeHttpRequests((requests) -> requests
-                    .requestMatchers("/", "/ticket/add", "/about", "/login", "/style.css").permitAll()
+                    .requestMatchers("/", "/ticket/add", "/about", "/login", "/style.css", "/error").permitAll()
                     .anyRequest().authenticated()
                 )
                 .formLogin((form) -> form
