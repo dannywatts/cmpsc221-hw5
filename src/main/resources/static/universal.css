@@ -37,3 +37,12 @@ table {
 main {
     padding: 0 10%;
 }
+
+a {
+    color: #1155cc;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
