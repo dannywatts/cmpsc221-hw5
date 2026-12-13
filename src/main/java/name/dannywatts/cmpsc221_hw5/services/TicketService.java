@@ -37,21 +37,23 @@ public class TicketService {
     }
 
     public void edit(int id, String title, String description, String status) {
-        ticketById(id).setTitle(title);
-        ticketById(id).setDescription(description);
-        ticketById(id).setStatus(status);
+        Ticket ticket = ticketById(id);
+        ticket.setTitle(title);
+        ticket.setDescription(description);
+        ticket.setStatus(status);
 
         // Clear resolution data if previously resolved
-        ticketById(id).setResolution("");
-        ticketById(id).setUserResolved("");
-        ticketById(id).setDateResolved(null);
+        ticket.setResolution("");
+        ticket.setUserResolved("");
+        ticket.setDateResolved(null);
     }
 
     public void resolve(int id, String resolution, String userResolved) {
-        ticketById(id).setStatus("Resolved");
-        ticketById(id).setResolution(resolution);
-        ticketById(id).setUserResolved(userResolved);
-        ticketById(id).setDateResolved(Timestamp.from(Instant.now()));
+        Ticket ticket = ticketById(id);
+        ticket.setStatus("Resolved");
+        ticket.setResolution(resolution);
+        ticket.setUserResolved(userResolved);
+        ticket.setDateResolved(Timestamp.from(Instant.now()));
     }
 
     public void delete(int id) {

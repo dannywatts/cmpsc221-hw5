@@ -1,6 +1,7 @@
 package name.dannywatts.cmpsc221_hw5.controllers;
 
 import name.dannywatts.cmpsc221_hw5.services.TicketService;
+import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -9,11 +10,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.security.Principal;
 
-@org.springframework.stereotype.Controller
-public class Controller {
+@Controller
+public class IndexController {
     private final TicketService ticketService;
 
-    public Controller(TicketService ticketService) {
+    public IndexController(TicketService ticketService) {
         this.ticketService = ticketService;
     }
 
