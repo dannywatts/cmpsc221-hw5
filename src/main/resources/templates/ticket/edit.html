@@ -29,7 +29,7 @@
                     </tr>
                     <tr class="edit">
                         <td><label for="title">Title</label></td>
-                        <td><input name="title" th:value="${ticket.title}" id="title"></td>
+                        <td><input name="title" th:value="${ticket.title}" id="title" required></td>
                     </tr>
                     <tr class="edit">
                         <td><label for="description">Description</label></td>
@@ -37,7 +37,7 @@
                     </tr>
                     <tr class="resolve">
                         <td><label for="resolution">Resolution</label></td>
-                        <td><input name="resolution" id="resolution"></td>
+                        <td><input name="resolution" id="resolution" required></td>
                     </tr>
                     </tbody>
                 </table>

@@ -36,7 +36,8 @@
                     <tr th:each="t: ${tickets}">
                         <td th:text="${t.id}"></td>
                         <td th:text="${t.title}"></td>
-                        <td th:text="${t.description}"></td>
+                        <td th:text="${#strings.isEmpty(t.description) ? 'N/A' : t.description}"
+                            th:classappend="${#strings.isEmpty(t.description)} ? 'na'"></td>
                         <td th:text="${t.status}"></td>
                         <td th:text="${#strings.isEmpty(t.userCreated) ? 'N/A' : t.userCreated}"
                             th:classappend="${#strings.isEmpty(t.userCreated)} ? 'na'"></td>
