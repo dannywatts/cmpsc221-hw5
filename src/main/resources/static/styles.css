@@ -55,6 +55,6 @@ a:hover {
     text-decoration: underline;
 }
 
-#empty-msg {
+.center-text {
     text-align: center;
 }

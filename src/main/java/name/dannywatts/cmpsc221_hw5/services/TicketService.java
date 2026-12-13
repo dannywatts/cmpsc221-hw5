@@ -1,7 +1,9 @@
 package name.dannywatts.cmpsc221_hw5.services;
 
 import name.dannywatts.cmpsc221_hw5.models.Ticket;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.sql.Timestamp;
 import java.time.Instant;
@@ -23,7 +25,10 @@ public class TicketService {
     }
 
     public Ticket ticketById(int id) {
-        return tickets.stream().filter(t -> t.getId() == id).findFirst().orElse(null);
+        return tickets.stream()
+                .filter(t -> t.getId() == id)
+                .findFirst()
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Ticket not found"));
     }
 
     public void add(String title, String description, String userCreated) {
