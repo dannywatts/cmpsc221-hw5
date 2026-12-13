@@ -48,8 +48,14 @@
                         <td th:text="${#strings.isEmpty(t.dateResolved) ? 'N/A' : #dates.format(t.dateResolved, 'yyyy-MM-dd HH:mm')}"
                             th:classappend="${#strings.isEmpty(t.dateResolved)} ? 'na'"></td>
                         <td>
-                            <a sec:authorize="hasRole('ADMIN')" th:href="@{/ticket/edit/{id}(id=${t.id})}">Edit</a>
-                            <a sec:authorize="hasRole('ADMIN')" th:href="@{/ticket/delete/{id}(id=${t.id})}">Delete</a>
+                            <form sec:authorize="hasRole('ADMIN')"
+                                  th:action="@{/ticket/edit/{id}(id=${t.id})}" method="get">
+                                <button>Edit</button>
+                            </form>
+                            <form sec:authorize="hasRole('ADMIN')"
+                                  th:action="@{/ticket/delete/{id}(id=${t.id})}" method="post">
+                                <button>Delete</button>
+                            </form>
                         </td>
                     </tr>
                 </tbody>

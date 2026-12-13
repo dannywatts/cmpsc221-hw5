@@ -55,7 +55,7 @@ public class IndexController {
         return "redirect:/";
     }
 
-    @GetMapping("/ticket/delete/{id}")
+    @PostMapping("/ticket/delete/{id}")
     public String deleteTicket(@PathVariable int id) {
         ticketService.delete(id);
         return "redirect:/";
