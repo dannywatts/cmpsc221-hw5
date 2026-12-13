@@ -46,7 +46,7 @@ public class Controller {
 
     @PostMapping("/ticket/edit/{id}")
     public String editTicket(@PathVariable int id, @RequestParam String status, @RequestParam(required = false) String title, @RequestParam(required = false) String description, @RequestParam(required = false) String resolution, Principal principal) {
-        if (status.equals("closed")) {
+        if (status.equals("Closed")) {
             ticketService.resolve(id, resolution, principal.getName());
         } else {
             ticketService.edit(id, title, description, status);

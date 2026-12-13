@@ -39,12 +39,12 @@
                         <td th:text="${t.description}"></td>
                         <td th:text="${t.status}"></td>
                         <td th:text="${#strings.isEmpty(t.userCreated) ? 'N/A' : t.userCreated}"
-                            th:classappend="${#strings.isEmpty(t.resolution)} ? 'na'"></td>
+                            th:classappend="${#strings.isEmpty(t.userCreated)} ? 'na'"></td>
                         <td th:text="${#strings.isEmpty(t.resolution) ? 'N/A' : t.resolution}"
                             th:classappend="${#strings.isEmpty(t.resolution)} ? 'na'"></td>
-                        <td th:text="${#strings.isEmpty(t.userResolved) ? 'N/A' : t.resolution}"
+                        <td th:text="${#strings.isEmpty(t.userResolved) ? 'N/A' : t.userResolved}"
                             th:classappend="${#strings.isEmpty(t.userResolved)} ? 'na'"></td>
-                        <td th:text="${#strings.isEmpty(t.dateResolved) ? 'N/A' : t.resolution}"
+                        <td th:text="${#strings.isEmpty(t.dateResolved) ? 'N/A' : t.dateResolved}"
                             th:classappend="${#strings.isEmpty(t.dateResolved)} ? 'na'"></td>
                         <td>
                             <a sec:authorize="hasRole('ADMIN')" th:href="@{/ticket/edit/{id}(id=${t.id})}">Edit</a>
