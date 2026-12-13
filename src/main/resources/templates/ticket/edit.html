@@ -48,7 +48,7 @@
             const statusSelector = document.getElementById('status');
 
             function updateFormFields() {
-                const isClosed = statusSelector.value === 'closed';
+                const isClosed = statusSelector.value === 'Closed';
                 document.querySelectorAll('.edit').forEach(r => r.hidden = isClosed);
                 document.querySelectorAll('.edit input').forEach(i => i.disabled = isClosed);
                 document.querySelector('.close').hidden = !isClosed;
