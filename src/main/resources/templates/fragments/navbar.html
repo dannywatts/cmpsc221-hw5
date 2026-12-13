@@ -4,7 +4,7 @@
     <a th:href="@{/}">Tickets</a>
     <a href="/ticket/add">Add ticket</a>
     <a th:href="@{/about}">About</a>
-    <div class="auth">
+    <div id="auth">
         <p sec:authorize="isAuthenticated()">
             Logged in as <span sec:authentication="name"></span>
         </p>
