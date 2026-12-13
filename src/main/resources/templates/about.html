@@ -1,14 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>About</title>
-    <link rel="stylesheet" th:href="@{/styles.css}">
-</head>
-<body>
-    <div th:replace="~{fragments/navbar :: navbar}"></div>
-    <main>
-        <p>yet another ticketing system</p>
-    </main>
-</body>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>About &mdash; Bug Off</title>
+        <link rel="stylesheet" th:href="@{/styles.css}">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+    </head>
+    <body>
+        <div th:replace="~{fragments/navbar :: navbar}"></div>
+        <main>
+            <p>yet another ticketing system</p>
+        </main>
+    </body>
 </html>
