@@ -21,9 +21,9 @@
                         <td><label for="status">Status</label></td>
                         <td>
                             <select name="status" id="status">
-                                <option value="open" th:selected="${ticket.status == 'Open'}">Open</option>
-                                <option value="in-progress" th:selected="${ticket.status == 'In progress'}">In progress</option>
-                                <option value="closed" th:selected="${ticket.status == 'Closed'}">Closed</option>
+                                <option value="Open" th:selected="${ticket.status == 'Open'}">Open</option>
+                                <option value="In progress" th:selected="${ticket.status == 'In progress'}">In progress</option>
+                                <option value="Closed" th:selected="${ticket.status == 'Closed'}">Closed</option>
                             </select>
                         </td>
                     </tr>
