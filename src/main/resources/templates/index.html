@@ -17,7 +17,7 @@
     <body>
         <div th:replace="~{fragments/navbar :: navbar}"></div>
         <main>
-            <table>
+            <table th:if="${not #lists.isEmpty(tickets)}">
                 <thead>
                     <tr>
                         <th>ID</th>
@@ -53,6 +53,7 @@
                     </tr>
                 </tbody>
             </table>
+            <p th:if="${#lists.isEmpty(tickets)}" id="empty-msg">No tickets are available at this time.</p>
         </main>
     </body>
 </html>
