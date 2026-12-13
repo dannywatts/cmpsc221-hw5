@@ -1,16 +1,18 @@
-<nav th:fragment="navbar" xmlns:th="http://www.thymeleaf.org"
+<nav th:fragment="navbar"
+     xmlns:th="http://www.thymeleaf.org"
      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
     <h1>Bug Off</h1>
     <a th:href="@{/}">Tickets</a>
-    <a href="/ticket/add">Add ticket</a>
+    <a th:href="@{/ticket/add}">Add ticket</a>
     <a th:href="@{/about}">About</a>
     <div id="auth">
+        <a sec:authorize="!isAuthenticated()" th:href="@{/login}">Log in</a>
+
         <p sec:authorize="isAuthenticated()">
             Logged in as <span sec:authentication="name"></span>
         </p>
         <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
             <button>Log out</button>
         </form>
-        <a sec:authorize="!isAuthenticated()" th:href="@{/login}">Log in</a>
     </div>
 </nav>

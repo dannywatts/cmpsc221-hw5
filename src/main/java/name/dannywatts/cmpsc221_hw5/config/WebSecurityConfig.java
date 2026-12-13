@@ -37,7 +37,7 @@ public class WebSecurityConfig {
         // Uses default-deny security architecture for extensibility
         http
                 .authorizeHttpRequests(requests -> requests
-                        .requestMatchers("/", "/ticket/add", "/about", "/error", "/universal.css").permitAll()
+                        .requestMatchers("/", "/ticket/add", "/about", "/error", "/styles.css").permitAll()
                         .requestMatchers("/ticket/edit/{id}", "/ticket/delete/{id}").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
