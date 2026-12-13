@@ -19,7 +19,7 @@ public class Controller {
 
     @GetMapping("/")
     public String index(Model model) {
-        model.addAttribute("tickets", ticketService.findAll());
+        model.addAttribute("tickets", ticketService.getTickets());
         return "index";
     }
 
@@ -30,29 +30,29 @@ public class Controller {
 
     @PostMapping("/ticket/add")
     public String addTicket(@RequestParam String title, @RequestParam String description, Principal principal) {
-        ticketService.addTicket(title, description, principal.getName());
+        ticketService.add(title, description, principal.getName());
         return "redirect:/";
     }
 
     @GetMapping("/ticket/edit/{id}")
     public String editTicket(@PathVariable int id, Model model) {
-        model.addAttribute("ticket", ticketService.findById(id));
+        model.addAttribute("ticket", ticketService.ticketById(id));
         return "/ticket/edit";
     }
 
     @PostMapping("/ticket/edit/{id}")
     public String editTicket(@PathVariable int id, @RequestParam String status, @RequestParam(required = false) String title, @RequestParam(required = false) String description, @RequestParam(required = false) String resolution, Principal principal) {
         if (status.equals("closed")) {
-            ticketService.resolveTicket(id, resolution, principal.getName());
+            ticketService.resolve(id, resolution, principal.getName());
         } else {
-            ticketService.editTicket(id, title, description, status);
+            ticketService.edit(id, title, description, status);
         }
         return "redirect:/";
     }
 
     @GetMapping("/ticket/delete/{id}")
     public String deleteTicket(@PathVariable int id) {
-        ticketService.deleteTicket(id);
+        ticketService.delete(id);
         return "redirect:/";
     }
 
