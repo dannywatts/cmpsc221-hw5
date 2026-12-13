@@ -18,7 +18,7 @@ public class TicketService {
     }
 
     public void addTicket(String title, String description, String userCreated) {
-        tickets.add(new Ticket(id, title, description, "open", userCreated));
+        tickets.add(new Ticket(id, userCreated, title, description, "open"));
         id++;
     }
 
