@@ -44,7 +44,7 @@
                             th:classappend="${#strings.isEmpty(t.resolution)} ? 'na'"></td>
                         <td th:text="${#strings.isEmpty(t.userResolved) ? 'N/A' : t.userResolved}"
                             th:classappend="${#strings.isEmpty(t.userResolved)} ? 'na'"></td>
-                        <td th:text="${#strings.isEmpty(t.dateResolved) ? 'N/A' : t.dateResolved}"
+                        <td th:text="${#strings.isEmpty(t.dateResolved) ? 'N/A' : #dates.format(t.dateResolved, 'yyyy-MM-dd HH:mm')}"
                             th:classappend="${#strings.isEmpty(t.dateResolved)} ? 'na'"></td>
                         <td>
                             <a sec:authorize="hasRole('ADMIN')" th:href="@{/ticket/edit/{id}(id=${t.id})}">Edit</a>
