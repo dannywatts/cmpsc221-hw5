@@ -49,11 +49,14 @@
                             th:classappend="${#strings.isEmpty(t.dateResolved)} ? 'na'"></td>
                         <td>
                             <form sec:authorize="hasRole('ADMIN')"
-                                  th:action="@{/ticket/edit/{id}(id=${t.id})}" method="get">
+                                  th:action="@{/ticket/edit/{id}(id=${t.id})}"
+                                  method="get">
                                 <button>Edit</button>
                             </form>
                             <form sec:authorize="hasRole('ADMIN')"
-                                  th:action="@{/ticket/delete/{id}(id=${t.id})}" method="post">
+                                  th:action="@{/ticket/delete/{id}(id=${t.id})}"
+                                  method="post"
+                                  onsubmit="return confirm('Delete this ticket?')">
                                 <button>Delete</button>
                             </form>
                         </td>
