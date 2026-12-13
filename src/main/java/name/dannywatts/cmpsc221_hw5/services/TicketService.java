@@ -43,7 +43,7 @@ public class TicketService {
     }
 
     public void resolve(int id, String resolution, String userResolved) {
-        ticketById(id).setStatus("Closed");
+        ticketById(id).setStatus("Resolved");
         ticketById(id).setResolution(resolution);
         ticketById(id).setUserResolved(userResolved);
         ticketById(id).setDateResolved(Timestamp.from(Instant.now()));
