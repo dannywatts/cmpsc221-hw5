@@ -35,6 +35,11 @@ public class TicketService {
         ticketById(id).setTitle(title);
         ticketById(id).setDescription(description);
         ticketById(id).setStatus(status);
+
+        // Clear resolution data if previously resolved
+        ticketById(id).setResolution("");
+        ticketById(id).setUserResolved("");
+        ticketById(id).setDateResolved(null);
     }
 
     public void resolve(int id, String resolution, String userResolved) {
