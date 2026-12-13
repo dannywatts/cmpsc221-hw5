@@ -47,7 +47,6 @@ public class WebSecurityConfig {
                 )
                 .logout(logout -> logout
                         .logoutSuccessUrl("/")
-                        .permitAll()
                 );
         return http.build();
     }
