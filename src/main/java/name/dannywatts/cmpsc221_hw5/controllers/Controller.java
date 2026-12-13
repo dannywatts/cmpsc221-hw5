@@ -30,7 +30,11 @@ public class Controller {
 
     @PostMapping("/ticket/add")
     public String addTicket(@RequestParam String title, @RequestParam String description, Principal principal) {
-        ticketService.add(title, description, principal.getName());
+        String username = "";
+        if (principal != null) {
+            username = principal.getName();
+        }
+        ticketService.add(title, description, username);
         return "redirect:/";
     }
 
